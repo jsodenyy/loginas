@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login con Google Sheets</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    .box { border: 1px solid #ccc; padding: 20px; margin: 10px auto; width: 300px; border-radius: 10px; }
+    input { margin: 5px; padding: 8px; width: 90%; }
+    button { padding: 10px; margin-top: 10px; width: 100%; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🚀 Login con Google Sheets</h1>
+
+  <div class="box">
+    <h3>Registro</h3>
+    <input type="text" id="regNombre" placeholder="Nombre"><br>
+    <input type="email" id="regCorreo" placeholder="Correo"><br>
+    <input type="password" id="regPass" placeholder="Contraseña"><br>
+    <button onclick="registrar()">Registrarse</button>
+  </div>
+
+  <div class="box">
+    <h3>Login</h3>
+    <input type="email" id="logCorreo" placeholder="Correo"><br>
+    <input type="password" id="logPass" placeholder="Contraseña"><br>
+    <button onclick="login()">Iniciar Sesión</button>
+  </div>
+
+  <p id="mensaje"></p>
+
+  <script>
+    const URL = "https://script.google.com/macros/s/AKfycbzELqBgklaQiKSZ4oDnfl4bv9-dTkq2FtS0O7EUDnbuaDbFRkLWEdi6iuxA_x7HKg067A/exec"; // <-- pega aquí la URL de Apps Script
+
+    function registrar() {
+      fetch(URL, {
+        method: "POST",
+        body: JSON.stringify({
+          tipo: "registro",
+          nombre: document.getElementById("regNombre").value,
+          correo: document.getElementById("regCorreo").value,
+          contrasena: document.getElementById("regPass").value
+        })
+      })
+      .then(res => res.text())
+      .then(txt => document.getElementById("mensaje").innerText = txt);
+    }
+
+    function login() {
+      fetch(URL, {
+        method: "POST",
+        body: JSON.stringify({
+          tipo: "login",
+          correo: document.getElementById("logCorreo").value,
+          contrasena: document.getElementById("logPass").value
+        })
+      })
+      .then(res => res.text())
+      .then(txt => document.getElementById("mensaje").innerText = txt);
+    }
+  </script>
+</body>
+</html>
